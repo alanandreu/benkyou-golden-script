@@ -14,3 +14,4 @@
 - [x] Dividir el menú móvil en dos columnas de tres apartados y añadir Tienda con página de próxima apertura.
 - [x] Completar las traducciones de toda la interfaz en castellano, catalán, inglés y japonés y verificar el selector en todas las páginas.
 - [x] Añadir Entretenimiento y Herramientas al menú, con páginas propias y traducciones.
+- [x] Ampliar el footer con logo destacado, accesos rápidos y páginas informativas.

@@ -12,11 +12,16 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccesoRouteImport } from './routes/acceso'
 import { Route as CaracteresRouteImport } from './routes/caracteres'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as EntretenimientoRouteImport } from './routes/entretenimiento'
 import { Route as GeografiaRouteImport } from './routes/geografia'
 import { Route as GramaticaRouteImport } from './routes/gramatica'
 import { Route as HerramientasRouteImport } from './routes/herramientas'
 import { Route as JuegosRouteImport } from './routes/juegos'
+import { Route as PrivacidadRouteImport } from './routes/privacidad'
+import { Route as SobreNosotrosRouteImport } from './routes/sobre-nosotros'
+import { Route as TerminosRouteImport } from './routes/terminos'
 import { Route as TiendaRouteImport } from './routes/tienda'
 import { Route as UsuarioRouteImport } from './routes/usuario'
 
@@ -33,6 +38,16 @@ const AccesoRoute = AccesoRouteImport.update({
 const CaracteresRoute = CaracteresRouteImport.update({
   id: '/caracteres',
   path: '/caracteres',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EntretenimientoRoute = EntretenimientoRouteImport.update({
@@ -60,6 +75,21 @@ const JuegosRoute = JuegosRouteImport.update({
   path: '/juegos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacidadRoute = PrivacidadRouteImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreNosotrosRoute = SobreNosotrosRouteImport.update({
+  id: '/sobre-nosotros',
+  path: '/sobre-nosotros',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerminosRoute = TerminosRouteImport.update({
+  id: '/terminos',
+  path: '/terminos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TiendaRoute = TiendaRouteImport.update({
   id: '/tienda',
   path: '/tienda',
@@ -75,11 +105,16 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/acceso': typeof AccesoRoute
   '/caracteres': typeof CaracteresRoute
+  '/contacto': typeof ContactoRoute
+  '/cookies': typeof CookiesRoute
   '/entretenimiento': typeof EntretenimientoRoute
   '/geografia': typeof GeografiaRoute
   '/gramatica': typeof GramaticaRoute
   '/herramientas': typeof HerramientasRoute
   '/juegos': typeof JuegosRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/sobre-nosotros': typeof SobreNosotrosRoute
+  '/terminos': typeof TerminosRoute
   '/tienda': typeof TiendaRoute
   '/usuario': typeof UsuarioRoute
 }
@@ -87,11 +122,16 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/acceso': typeof AccesoRoute
   '/caracteres': typeof CaracteresRoute
+  '/contacto': typeof ContactoRoute
+  '/cookies': typeof CookiesRoute
   '/entretenimiento': typeof EntretenimientoRoute
   '/geografia': typeof GeografiaRoute
   '/gramatica': typeof GramaticaRoute
   '/herramientas': typeof HerramientasRoute
   '/juegos': typeof JuegosRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/sobre-nosotros': typeof SobreNosotrosRoute
+  '/terminos': typeof TerminosRoute
   '/tienda': typeof TiendaRoute
   '/usuario': typeof UsuarioRoute
 }
@@ -100,11 +140,16 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/acceso': typeof AccesoRoute
   '/caracteres': typeof CaracteresRoute
+  '/contacto': typeof ContactoRoute
+  '/cookies': typeof CookiesRoute
   '/entretenimiento': typeof EntretenimientoRoute
   '/geografia': typeof GeografiaRoute
   '/gramatica': typeof GramaticaRoute
   '/herramientas': typeof HerramientasRoute
   '/juegos': typeof JuegosRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/sobre-nosotros': typeof SobreNosotrosRoute
+  '/terminos': typeof TerminosRoute
   '/tienda': typeof TiendaRoute
   '/usuario': typeof UsuarioRoute
 }
@@ -114,11 +159,16 @@ export interface FileRouteTypes {
     | '/'
     | '/acceso'
     | '/caracteres'
+    | '/contacto'
+    | '/cookies'
     | '/entretenimiento'
     | '/geografia'
     | '/gramatica'
     | '/herramientas'
     | '/juegos'
+    | '/privacidad'
+    | '/sobre-nosotros'
+    | '/terminos'
     | '/tienda'
     | '/usuario'
   fileRoutesByTo: FileRoutesByTo
@@ -126,11 +176,16 @@ export interface FileRouteTypes {
     | '/'
     | '/acceso'
     | '/caracteres'
+    | '/contacto'
+    | '/cookies'
     | '/entretenimiento'
     | '/geografia'
     | '/gramatica'
     | '/herramientas'
     | '/juegos'
+    | '/privacidad'
+    | '/sobre-nosotros'
+    | '/terminos'
     | '/tienda'
     | '/usuario'
   id:
@@ -138,11 +193,16 @@ export interface FileRouteTypes {
     | '/'
     | '/acceso'
     | '/caracteres'
+    | '/contacto'
+    | '/cookies'
     | '/entretenimiento'
     | '/geografia'
     | '/gramatica'
     | '/herramientas'
     | '/juegos'
+    | '/privacidad'
+    | '/sobre-nosotros'
+    | '/terminos'
     | '/tienda'
     | '/usuario'
   fileRoutesById: FileRoutesById
@@ -151,11 +211,16 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccesoRoute: typeof AccesoRoute
   CaracteresRoute: typeof CaracteresRoute
+  ContactoRoute: typeof ContactoRoute
+  CookiesRoute: typeof CookiesRoute
   EntretenimientoRoute: typeof EntretenimientoRoute
   GeografiaRoute: typeof GeografiaRoute
   GramaticaRoute: typeof GramaticaRoute
   HerramientasRoute: typeof HerramientasRoute
   JuegosRoute: typeof JuegosRoute
+  PrivacidadRoute: typeof PrivacidadRoute
+  SobreNosotrosRoute: typeof SobreNosotrosRoute
+  TerminosRoute: typeof TerminosRoute
   TiendaRoute: typeof TiendaRoute
   UsuarioRoute: typeof UsuarioRoute
 }
@@ -181,6 +246,20 @@ declare module '@tanstack/react-router' {
       path: '/caracteres'
       fullPath: '/caracteres'
       preLoaderRoute: typeof CaracteresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/entretenimiento': {
@@ -218,6 +297,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JuegosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre-nosotros': {
+      id: '/sobre-nosotros'
+      path: '/sobre-nosotros'
+      fullPath: '/sobre-nosotros'
+      preLoaderRoute: typeof SobreNosotrosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terminos': {
+      id: '/terminos'
+      path: '/terminos'
+      fullPath: '/terminos'
+      preLoaderRoute: typeof TerminosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tienda': {
       id: '/tienda'
       path: '/tienda'
@@ -239,11 +339,16 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccesoRoute: AccesoRoute,
   CaracteresRoute: CaracteresRoute,
+  ContactoRoute: ContactoRoute,
+  CookiesRoute: CookiesRoute,
   EntretenimientoRoute: EntretenimientoRoute,
   GeografiaRoute: GeografiaRoute,
   GramaticaRoute: GramaticaRoute,
   HerramientasRoute: HerramientasRoute,
   JuegosRoute: JuegosRoute,
+  PrivacidadRoute: PrivacidadRoute,
+  SobreNosotrosRoute: SobreNosotrosRoute,
+  TerminosRoute: TerminosRoute,
   TiendaRoute: TiendaRoute,
   UsuarioRoute: UsuarioRoute,
 }

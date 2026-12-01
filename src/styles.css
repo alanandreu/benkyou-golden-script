@@ -92,6 +92,8 @@
 
 .atlas-section { background: radial-gradient(circle at 85% 10%, var(--gold-pale), transparent 35%), var(--background); }
 .brand-seal { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--gold); background: var(--primary); color: var(--gold-light); font-family: "Noto Serif JP", serif; font-size: 20px; }
+.footer-brand-seal { width: 64px; height: 64px; font-size: 32px; flex-shrink: 0; }
+@media (min-width: 768px) { .footer-brand-seal { width: 76px; height: 76px; font-size: 38px; } }
 .nav-link { position: relative; padding: 8px 0; color: var(--muted-foreground); font-size: 13px; font-weight: 600; transition: color .2s ease; }
 .nav-link:hover, .nav-link-active { color: var(--primary); }
 .nav-link-active::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: var(--gold); }

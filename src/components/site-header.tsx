@@ -47,6 +47,14 @@ const links = [
   { to: "/tienda" as const, label: "Tienda", icon: ShoppingBag },
 ];
 
+const informationLinks = [
+  { to: "/sobre-nosotros" as const, label: "Sobre nosotros" },
+  { to: "/contacto" as const, label: "Contacto" },
+  { to: "/privacidad" as const, label: "Política de privacidad" },
+  { to: "/cookies" as const, label: "Política de cookies" },
+  { to: "/terminos" as const, label: "Términos de uso" },
+];
+
 export function SiteHeader() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
@@ -69,5 +77,35 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   const { t } = useI18n();
-  return <footer className="border-t border-border bg-secondary/45"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-xs text-muted-foreground md:px-10"><span className="font-display text-xl tracking-[0.13em] text-primary">BENKYOU</span><span>{t("Un espacio para encontrarse con el japonés.")}</span><span className="font-japanese text-base text-gold">学ぶことを楽しもう</span></div></footer>;
+  return <footer className="border-t border-border bg-secondary/45">
+    <div className="mx-auto max-w-7xl px-5 py-12 md:px-10 md:py-16">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.8fr)_minmax(0,0.8fr)] md:gap-10 lg:gap-16">
+        <div className="col-span-2 md:col-span-1">
+          <Link to="/" className="inline-flex items-center gap-4" aria-label={t("BENKYOU, ir al diccionario")}>
+            <span className="brand-seal footer-brand-seal" aria-hidden="true">勉</span>
+            <span className="font-display text-4xl font-semibold tracking-[0.12em] text-primary min-[400px]:text-5xl md:text-6xl">BENKYOU</span>
+          </Link>
+          <p className="mt-6 max-w-sm font-display text-2xl leading-snug text-primary">{t("Un espacio para encontrarse con el japonés.")}</p>
+          <p className="mt-3 font-japanese text-base text-gold-ink" lang="ja">学ぶことを楽しもう</p>
+        </div>
+        <nav aria-label={t("Explora")}>
+          <h2 className="eyebrow">{t("Explora")}</h2>
+          <div className="mt-5 flex flex-col items-start">
+            {links.map(({ to, label }) => <Link key={to} to={to} className="py-1.5 text-sm text-muted-foreground transition-colors hover:text-primary">{t(label)}</Link>)}
+            <Link to="/usuario" className="py-1.5 text-sm font-semibold text-primary transition-colors hover:text-gold-ink">{t("Mi espacio")}</Link>
+          </div>
+        </nav>
+        <nav aria-label={t("Información")}>
+          <h2 className="eyebrow">{t("Información")}</h2>
+          <div className="mt-5 flex flex-col items-start">
+            {informationLinks.map(({ to, label }) => <Link key={to} to={to} className="py-1.5 text-sm text-muted-foreground transition-colors hover:text-primary">{t(label)}</Link>)}
+          </div>
+        </nav>
+      </div>
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground">
+        <span>© 2026 BENKYOU</span>
+        <span className="uppercase tracking-[0.18em]">辞典 · diccionari · diccionario</span>
+      </div>
+    </div>
+  </footer>;
 }

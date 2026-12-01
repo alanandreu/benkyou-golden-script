@@ -46,6 +46,36 @@ const ui = {
     "en": "Tools",
     "ja": "ツール"
   },
+  "Información": {
+    "ca": "Informació",
+    "en": "Information",
+    "ja": "情報"
+  },
+  "Sobre nosotros": {
+    "ca": "Sobre nosaltres",
+    "en": "About us",
+    "ja": "私たちについて"
+  },
+  "Contacto": {
+    "ca": "Contacte",
+    "en": "Contact",
+    "ja": "お問い合わせ"
+  },
+  "Política de privacidad": {
+    "ca": "Política de privacitat",
+    "en": "Privacy policy",
+    "ja": "プライバシーポリシー"
+  },
+  "Política de cookies": {
+    "ca": "Política de galetes",
+    "en": "Cookie policy",
+    "ja": "Cookieポリシー"
+  },
+  "Términos de uso": {
+    "ca": "Condicions d’ús",
+    "en": "Terms of use",
+    "ja": "利用規約"
+  },
   "BENKYOU, ir al diccionario": {
     "ca": "BENKYOU, ves al diccionari",
     "en": "BENKYOU, go to dictionary",
