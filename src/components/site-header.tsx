@@ -82,8 +82,13 @@ export function SiteFooter() {
       <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.8fr)_minmax(0,0.8fr)] md:gap-10 lg:gap-16">
         <div className="col-span-2 md:col-span-1">
           <Link to="/" className="inline-flex items-center gap-4" aria-label={t("BENKYOU, ir al diccionario")}>
-            <span className="brand-seal footer-brand-seal" aria-hidden="true">勉</span>
-            <span className="font-display text-4xl font-semibold tracking-[0.12em] text-primary min-[400px]:text-5xl md:text-6xl">BENKYOU</span>
+            <span className="footer-brand-seal" aria-hidden="true">
+              <svg viewBox="0 0 64 64" className="h-full w-full" preserveAspectRatio="xMidYMid meet">
+                <rect width="64" height="64" fill="var(--primary)" />
+                <rect x="3" y="3" width="58" height="58" fill="none" stroke="var(--gold)" strokeWidth="1.5" />
+                <text x="32" y="46" textAnchor="middle" fontFamily="&quot;Noto Serif JP&quot;, serif" fontSize="42" fill="var(--gold-light)">勉</text>
+              </svg>
+            </span>
           </Link>
           <p className="mt-6 max-w-sm font-display text-2xl leading-snug text-primary">{t("Un espacio para encontrarse con el japonés.")}</p>
           <p className="mt-3 font-japanese text-base text-gold-ink" lang="ja">学ぶことを楽しもう</p>
