@@ -1,8 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
-export type Lang = "es" | "ca" | "en" | "ja";
-export type Translation = { ca: string; en: string; ja: string };
-export type TranslationTable = Record<string, Translation>;
+import type { Lang, TranslationTable } from "./i18n-core";
+export type { Lang, Translation, TranslationTable } from "./i18n-core";
 
 export const languages = [
   { code: "es", label: "Castellano", short: "ES" },
