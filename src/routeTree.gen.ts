@@ -12,8 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccesoRouteImport } from './routes/acceso'
 import { Route as CaracteresRouteImport } from './routes/caracteres'
+import { Route as EntretenimientoRouteImport } from './routes/entretenimiento'
 import { Route as GeografiaRouteImport } from './routes/geografia'
 import { Route as GramaticaRouteImport } from './routes/gramatica'
+import { Route as HerramientasRouteImport } from './routes/herramientas'
 import { Route as JuegosRouteImport } from './routes/juegos'
 import { Route as TiendaRouteImport } from './routes/tienda'
 import { Route as UsuarioRouteImport } from './routes/usuario'
@@ -33,6 +35,11 @@ const CaracteresRoute = CaracteresRouteImport.update({
   path: '/caracteres',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EntretenimientoRoute = EntretenimientoRouteImport.update({
+  id: '/entretenimiento',
+  path: '/entretenimiento',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GeografiaRoute = GeografiaRouteImport.update({
   id: '/geografia',
   path: '/geografia',
@@ -41,6 +48,11 @@ const GeografiaRoute = GeografiaRouteImport.update({
 const GramaticaRoute = GramaticaRouteImport.update({
   id: '/gramatica',
   path: '/gramatica',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HerramientasRoute = HerramientasRouteImport.update({
+  id: '/herramientas',
+  path: '/herramientas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JuegosRoute = JuegosRouteImport.update({
@@ -63,8 +75,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/acceso': typeof AccesoRoute
   '/caracteres': typeof CaracteresRoute
+  '/entretenimiento': typeof EntretenimientoRoute
   '/geografia': typeof GeografiaRoute
   '/gramatica': typeof GramaticaRoute
+  '/herramientas': typeof HerramientasRoute
   '/juegos': typeof JuegosRoute
   '/tienda': typeof TiendaRoute
   '/usuario': typeof UsuarioRoute
@@ -73,8 +87,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/acceso': typeof AccesoRoute
   '/caracteres': typeof CaracteresRoute
+  '/entretenimiento': typeof EntretenimientoRoute
   '/geografia': typeof GeografiaRoute
   '/gramatica': typeof GramaticaRoute
+  '/herramientas': typeof HerramientasRoute
   '/juegos': typeof JuegosRoute
   '/tienda': typeof TiendaRoute
   '/usuario': typeof UsuarioRoute
@@ -84,8 +100,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/acceso': typeof AccesoRoute
   '/caracteres': typeof CaracteresRoute
+  '/entretenimiento': typeof EntretenimientoRoute
   '/geografia': typeof GeografiaRoute
   '/gramatica': typeof GramaticaRoute
+  '/herramientas': typeof HerramientasRoute
   '/juegos': typeof JuegosRoute
   '/tienda': typeof TiendaRoute
   '/usuario': typeof UsuarioRoute
@@ -96,8 +114,10 @@ export interface FileRouteTypes {
     | '/'
     | '/acceso'
     | '/caracteres'
+    | '/entretenimiento'
     | '/geografia'
     | '/gramatica'
+    | '/herramientas'
     | '/juegos'
     | '/tienda'
     | '/usuario'
@@ -106,8 +126,10 @@ export interface FileRouteTypes {
     | '/'
     | '/acceso'
     | '/caracteres'
+    | '/entretenimiento'
     | '/geografia'
     | '/gramatica'
+    | '/herramientas'
     | '/juegos'
     | '/tienda'
     | '/usuario'
@@ -116,8 +138,10 @@ export interface FileRouteTypes {
     | '/'
     | '/acceso'
     | '/caracteres'
+    | '/entretenimiento'
     | '/geografia'
     | '/gramatica'
+    | '/herramientas'
     | '/juegos'
     | '/tienda'
     | '/usuario'
@@ -127,8 +151,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccesoRoute: typeof AccesoRoute
   CaracteresRoute: typeof CaracteresRoute
+  EntretenimientoRoute: typeof EntretenimientoRoute
   GeografiaRoute: typeof GeografiaRoute
   GramaticaRoute: typeof GramaticaRoute
+  HerramientasRoute: typeof HerramientasRoute
   JuegosRoute: typeof JuegosRoute
   TiendaRoute: typeof TiendaRoute
   UsuarioRoute: typeof UsuarioRoute
@@ -157,6 +183,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CaracteresRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/entretenimiento': {
+      id: '/entretenimiento'
+      path: '/entretenimiento'
+      fullPath: '/entretenimiento'
+      preLoaderRoute: typeof EntretenimientoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/geografia': {
       id: '/geografia'
       path: '/geografia'
@@ -169,6 +202,13 @@ declare module '@tanstack/react-router' {
       path: '/gramatica'
       fullPath: '/gramatica'
       preLoaderRoute: typeof GramaticaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/herramientas': {
+      id: '/herramientas'
+      path: '/herramientas'
+      fullPath: '/herramientas'
+      preLoaderRoute: typeof HerramientasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/juegos': {
@@ -199,8 +239,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccesoRoute: AccesoRoute,
   CaracteresRoute: CaracteresRoute,
+  EntretenimientoRoute: EntretenimientoRoute,
   GeografiaRoute: GeografiaRoute,
   GramaticaRoute: GramaticaRoute,
+  HerramientasRoute: HerramientasRoute,
   JuegosRoute: JuegosRoute,
   TiendaRoute: TiendaRoute,
   UsuarioRoute: UsuarioRoute,

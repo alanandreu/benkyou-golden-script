@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Check, Languages, BookOpen, Grid2X2, Map, Menu, Puzzle, Search, ShoppingBag, UserRound, X } from "lucide-react";
+import { Check, Languages, BookOpen, Clapperboard, Grid2X2, Map, Menu, Puzzle, Search, ShoppingBag, UserRound, Wrench, X } from "lucide-react";
 import { useState } from "react";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
@@ -41,7 +41,9 @@ const links = [
   { to: "/gramatica" as const, label: "Gramática", icon: BookOpen },
   { to: "/caracteres" as const, label: "Kanji · Kana", icon: Grid2X2 },
   { to: "/juegos" as const, label: "Minijuegos", icon: Puzzle },
+  { to: "/entretenimiento" as const, label: "Entretenimiento", icon: Clapperboard },
   { to: "/geografia" as const, label: "Geografía", icon: Map },
+  { to: "/herramientas" as const, label: "Herramientas", icon: Wrench },
   { to: "/tienda" as const, label: "Tienda", icon: ShoppingBag },
 ];
 
@@ -55,12 +57,12 @@ export function SiteHeader() {
           <span className="brand-seal" aria-hidden="true">勉</span>
           <span className="flex flex-col leading-none"><span className="font-display text-[22px] font-semibold tracking-[0.15em] text-primary">BENKYOU</span><span className="mt-1.5 text-[9px] uppercase tracking-[0.27em] text-muted-foreground">辞典 · diccionari · diccionario</span></span>
         </Link>
-        <nav className="hidden items-center gap-5 lg:flex" aria-label={t("Navegación principal")}>
+        <nav className="hidden items-center gap-4 2xl:gap-5 xl:flex" aria-label={t("Navegación principal")}>
           {links.map(({ to, label }) => <Link key={to} to={to} activeProps={{ className: "nav-link nav-link-active" }} className="nav-link">{t(label)}</Link>)}
         </nav>
-        <div className="flex shrink-0 items-center gap-1"><LanguageMenu /><Button asChild variant="porcelain" className="px-3"><Link to="/acceso" onClick={() => setOpen(false)} aria-label={t("Acceso de usuarios")}><UserRound /><span className="hidden sm:inline">{t("Acceder")}</span></Link></Button><Button size="icon" variant="ghost" className="lg:hidden" aria-label={open ? t("Cerrar menú") : t("Abrir menú")} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button></div>
+        <div className="flex shrink-0 items-center gap-1"><LanguageMenu /><Button asChild variant="porcelain" className="px-3"><Link to="/acceso" onClick={() => setOpen(false)} aria-label={t("Acceso de usuarios")}><UserRound /><span className="hidden sm:inline">{t("Acceder")}</span></Link></Button><Button size="icon" variant="ghost" className="xl:hidden" aria-label={open ? t("Cerrar menú") : t("Abrir menú")} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button></div>
       </div>
-      {open && <nav className="border-t border-border bg-background px-5 py-3 lg:hidden" aria-label={t("Navegación móvil")}><div className="grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-4">{links.map(({ to, label, icon: Icon }) => <Link key={to} to={to} onClick={() => setOpen(false)} activeProps={{ className: "mobile-nav-link mobile-nav-active" }} className="mobile-nav-link"><Icon className="size-4 shrink-0" />{t(label)}</Link>)}</div><Link to="/acceso" onClick={() => setOpen(false)} className="mobile-nav-link border-t border-border"><UserRound className="size-4" />{t("Acceso de usuarios")}</Link></nav>}
+      {open && <nav className="border-t border-border bg-background px-5 py-3 xl:hidden" aria-label={t("Navegación móvil")}><div className="grid grid-flow-col grid-cols-2 grid-rows-4 gap-x-4">{links.map(({ to, label, icon: Icon }) => <Link key={to} to={to} onClick={() => setOpen(false)} activeProps={{ className: "mobile-nav-link mobile-nav-active" }} className="mobile-nav-link"><Icon className="size-4 shrink-0" />{t(label)}</Link>)}</div><Link to="/acceso" onClick={() => setOpen(false)} className="mobile-nav-link border-t border-border"><UserRound className="size-4" />{t("Acceso de usuarios")}</Link></nav>}
     </header>
   );
 }

@@ -36,6 +36,16 @@ const ui = {
     "en": "Shop",
     "ja": "ショップ"
   },
+  "Entretenimiento": {
+    "ca": "Entreteniment",
+    "en": "Entertainment",
+    "ja": "エンターテイメント"
+  },
+  "Herramientas": {
+    "ca": "Eines",
+    "en": "Tools",
+    "ja": "ツール"
+  },
   "BENKYOU, ir al diccionario": {
     "ca": "BENKYOU, ves al diccionari",
     "en": "BENKYOU, go to dictionary",
