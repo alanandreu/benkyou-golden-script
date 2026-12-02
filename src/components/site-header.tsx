@@ -18,8 +18,8 @@ function LanguageMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="gap-1.5 px-2.5" aria-label={current.label}>
-          <Languages /><span className="text-xs font-semibold tracking-wider">{current.short}</span>
+        <Button variant="ghost" className="w-9 shrink-0 gap-1.5 px-0 sm:w-auto sm:px-2.5" aria-label={current.label}>
+          <Languages /><span className="hidden text-xs font-semibold tracking-wider sm:inline">{current.short}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-52">
@@ -60,17 +60,17 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
     <header className="relative z-20 border-b border-border bg-background/95">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 md:px-10">
-        <Link to="/" className="flex shrink-0 items-center gap-3" onClick={() => setOpen(false)} aria-label={t("BENKYOU, ir al diccionario")}>
-          <span className="brand-seal" aria-hidden="true">勉</span>
-          <span className="flex flex-col leading-none"><span className="font-display text-[22px] font-semibold tracking-[0.15em] text-primary">BENKYOU</span><span className="mt-1.5 text-[9px] uppercase tracking-[0.27em] text-muted-foreground">辞典 · diccionari · diccionario</span></span>
+      <div className="mx-auto grid h-20 max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 sm:flex sm:justify-between sm:gap-4 sm:px-5 md:px-10 xl:gap-6">
+        <Link to="/" className="flex min-w-0 items-center gap-2 sm:shrink-0 sm:gap-3" onClick={() => setOpen(false)} aria-label={t("BENKYOU, ir al diccionario")}>
+          <span className="brand-seal shrink-0" aria-hidden="true">勉</span>
+          <span className="flex min-w-0 flex-col leading-none"><span className="truncate font-display text-xl font-semibold text-primary sm:text-[22px] sm:tracking-[0.15em]">BENKYOU</span><span className="mt-1.5 hidden truncate text-[9px] uppercase tracking-[0.27em] text-muted-foreground min-[400px]:inline">辞典 · diccionari · diccionario</span></span>
         </Link>
         <nav className="hidden items-center gap-4 2xl:gap-5 xl:flex" aria-label={t("Navegación principal")}>
           {links.map(({ to, label }) => <Link key={to} to={to} activeProps={{ className: "nav-link nav-link-active" }} className="nav-link">{t(label)}</Link>)}
         </nav>
-        <div className="flex shrink-0 items-center gap-1"><LanguageMenu /><Button asChild variant="porcelain" className="px-3"><Link to="/acceso" onClick={() => setOpen(false)} aria-label={t("Acceso de usuarios")}><UserRound /><span className="hidden sm:inline">{t("Acceder")}</span></Link></Button><Button size="icon" variant="ghost" className="xl:hidden" aria-label={open ? t("Cerrar menú") : t("Abrir menú")} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button></div>
+        <div className="flex shrink-0 items-center gap-1"><LanguageMenu /><Button asChild variant="porcelain" className="w-9 shrink-0 px-0 sm:w-auto sm:px-3"><Link to="/acceso" onClick={() => setOpen(false)} aria-label={t("Acceso de usuarios")}><UserRound /><span className="hidden sm:inline">{t("Acceder")}</span></Link></Button><Button size="icon" variant="ghost" className="shrink-0 xl:hidden" aria-label={open ? t("Cerrar menú") : t("Abrir menú")} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button></div>
       </div>
-      {open && <nav className="border-t border-border bg-background px-5 py-3 xl:hidden" aria-label={t("Navegación móvil")}><div className="grid grid-flow-col grid-cols-2 grid-rows-4 gap-x-4">{links.map(({ to, label, icon: Icon }) => <Link key={to} to={to} onClick={() => setOpen(false)} activeProps={{ className: "mobile-nav-link mobile-nav-active" }} className="mobile-nav-link"><Icon className="size-4 shrink-0" />{t(label)}</Link>)}</div><Link to="/acceso" onClick={() => setOpen(false)} className="mobile-nav-link border-t border-border"><UserRound className="size-4" />{t("Acceso de usuarios")}</Link></nav>}
+      {open && <nav className="border-t border-border bg-background px-3 py-3 sm:px-5 xl:hidden" aria-label={t("Navegación móvil")}><div className="grid grid-flow-col grid-cols-[minmax(0,1fr)_minmax(0,1fr)] grid-rows-4 gap-x-3">{links.map(({ to, label, icon: Icon }) => <Link key={to} to={to} onClick={() => setOpen(false)} activeProps={{ className: "mobile-nav-link mobile-nav-active" }} className="mobile-nav-link min-w-0"><Icon className="size-4 shrink-0" /><span className="min-w-0 break-words">{t(label)}</span></Link>)}</div><Link to="/acceso" onClick={() => setOpen(false)} className="mobile-nav-link border-t border-border"><UserRound className="size-4 shrink-0" />{t("Acceso de usuarios")}</Link></nav>}
     </header>
   );
 }
