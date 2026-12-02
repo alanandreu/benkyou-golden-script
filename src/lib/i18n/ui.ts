@@ -1,6 +1,8 @@
 import type { TranslationTable } from "../i18n-core";
 
 const ui = {
+  "Blog": { "ca": "Blog", "en": "Blog", "ja": "ブログ" },
+  "Foro": { "ca": "Fòrum", "en": "Forum", "ja": "フォーラム" },
   "Diccionario": {
     "ca": "Diccionari",
     "en": "Dictionary",

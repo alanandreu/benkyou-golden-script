@@ -11,10 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccesoRouteImport } from './routes/acceso'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CaracteresRouteImport } from './routes/caracteres'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as EntretenimientoRouteImport } from './routes/entretenimiento'
+import { Route as ForoRouteImport } from './routes/foro'
 import { Route as GeografiaRouteImport } from './routes/geografia'
 import { Route as GramaticaRouteImport } from './routes/gramatica'
 import { Route as HerramientasRouteImport } from './routes/herramientas'
@@ -35,6 +37,11 @@ const AccesoRoute = AccesoRouteImport.update({
   path: '/acceso',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CaracteresRoute = CaracteresRouteImport.update({
   id: '/caracteres',
   path: '/caracteres',
@@ -53,6 +60,11 @@ const CookiesRoute = CookiesRouteImport.update({
 const EntretenimientoRoute = EntretenimientoRouteImport.update({
   id: '/entretenimiento',
   path: '/entretenimiento',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForoRoute = ForoRouteImport.update({
+  id: '/foro',
+  path: '/foro',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GeografiaRoute = GeografiaRouteImport.update({
@@ -104,10 +116,12 @@ const UsuarioRoute = UsuarioRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/acceso': typeof AccesoRoute
+  '/blog': typeof BlogRoute
   '/caracteres': typeof CaracteresRoute
   '/contacto': typeof ContactoRoute
   '/cookies': typeof CookiesRoute
   '/entretenimiento': typeof EntretenimientoRoute
+  '/foro': typeof ForoRoute
   '/geografia': typeof GeografiaRoute
   '/gramatica': typeof GramaticaRoute
   '/herramientas': typeof HerramientasRoute
@@ -121,10 +135,12 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/acceso': typeof AccesoRoute
+  '/blog': typeof BlogRoute
   '/caracteres': typeof CaracteresRoute
   '/contacto': typeof ContactoRoute
   '/cookies': typeof CookiesRoute
   '/entretenimiento': typeof EntretenimientoRoute
+  '/foro': typeof ForoRoute
   '/geografia': typeof GeografiaRoute
   '/gramatica': typeof GramaticaRoute
   '/herramientas': typeof HerramientasRoute
@@ -139,10 +155,12 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/acceso': typeof AccesoRoute
+  '/blog': typeof BlogRoute
   '/caracteres': typeof CaracteresRoute
   '/contacto': typeof ContactoRoute
   '/cookies': typeof CookiesRoute
   '/entretenimiento': typeof EntretenimientoRoute
+  '/foro': typeof ForoRoute
   '/geografia': typeof GeografiaRoute
   '/gramatica': typeof GramaticaRoute
   '/herramientas': typeof HerramientasRoute
@@ -158,10 +176,12 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/acceso'
+    | '/blog'
     | '/caracteres'
     | '/contacto'
     | '/cookies'
     | '/entretenimiento'
+    | '/foro'
     | '/geografia'
     | '/gramatica'
     | '/herramientas'
@@ -175,10 +195,12 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/acceso'
+    | '/blog'
     | '/caracteres'
     | '/contacto'
     | '/cookies'
     | '/entretenimiento'
+    | '/foro'
     | '/geografia'
     | '/gramatica'
     | '/herramientas'
@@ -192,10 +214,12 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/acceso'
+    | '/blog'
     | '/caracteres'
     | '/contacto'
     | '/cookies'
     | '/entretenimiento'
+    | '/foro'
     | '/geografia'
     | '/gramatica'
     | '/herramientas'
@@ -210,10 +234,12 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccesoRoute: typeof AccesoRoute
+  BlogRoute: typeof BlogRoute
   CaracteresRoute: typeof CaracteresRoute
   ContactoRoute: typeof ContactoRoute
   CookiesRoute: typeof CookiesRoute
   EntretenimientoRoute: typeof EntretenimientoRoute
+  ForoRoute: typeof ForoRoute
   GeografiaRoute: typeof GeografiaRoute
   GramaticaRoute: typeof GramaticaRoute
   HerramientasRoute: typeof HerramientasRoute
@@ -239,6 +265,13 @@ declare module '@tanstack/react-router' {
       path: '/acceso'
       fullPath: '/acceso'
       preLoaderRoute: typeof AccesoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/caracteres': {
@@ -267,6 +300,13 @@ declare module '@tanstack/react-router' {
       path: '/entretenimiento'
       fullPath: '/entretenimiento'
       preLoaderRoute: typeof EntretenimientoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/foro': {
+      id: '/foro'
+      path: '/foro'
+      fullPath: '/foro'
+      preLoaderRoute: typeof ForoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/geografia': {
@@ -338,10 +378,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccesoRoute: AccesoRoute,
+  BlogRoute: BlogRoute,
   CaracteresRoute: CaracteresRoute,
   ContactoRoute: ContactoRoute,
   CookiesRoute: CookiesRoute,
   EntretenimientoRoute: EntretenimientoRoute,
+  ForoRoute: ForoRoute,
   GeografiaRoute: GeografiaRoute,
   GramaticaRoute: GramaticaRoute,
   HerramientasRoute: HerramientasRoute,

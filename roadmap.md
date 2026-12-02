@@ -15,3 +15,4 @@
 - [x] Completar las traducciones de toda la interfaz en castellano, catalán, inglés y japonés y verificar el selector en todas las páginas.
 - [x] Añadir Entretenimiento y Herramientas al menú, con páginas propias y traducciones.
 - [x] Ampliar el footer con logo destacado, accesos rápidos y páginas informativas.
+- [x] Añadir Blog y Foro con páginas de próxima apertura y colocar las categorías debajo de la barra superior en ordenador.
