@@ -16,3 +16,5 @@
 - [x] Añadir Entretenimiento y Herramientas al menú, con páginas propias y traducciones.
 - [x] Ampliar el footer con logo destacado, accesos rápidos y páginas informativas.
 - [x] Añadir Blog y Foro con páginas de próxima apertura y colocar las categorías debajo de la barra superior en ordenador.
+- [x] Actualizar Hentaigana con el catálogo NINJAL, sus fichas y variantes sin Unicode; verificar selección y lectura en móvil y ordenador.
+- [x] Añadir la referencia de NINJAL al apartado de fuentes del README y sus traducciones.

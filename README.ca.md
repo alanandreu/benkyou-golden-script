@@ -189,6 +189,7 @@ El castellà és l'idioma d'origen, de manera que no necessita entrada. Qualsevo
 - **Traços dels kanji** adaptats de [KanjiVG](https://kanjivg.tagaini.net/) (Ulrich Apel i col·laboradors), amb llicència [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - **Geometria del mapa** derivada de [dataofjapan/land](https://github.com/dataofjapan/land) (domini públic), simplificada.
 - **Inventaris de caràcters i valors fonètics**: [taules d'Unicode](https://www.unicode.org/charts/PDF/U3040.pdf) i la [taula de man'yōgana de SLJ FAQ](https://www.sljfaq.org/afaq/manyougana-table.html).
+- **Hentaigana**: [NINJAL — 学術情報交換用変体仮名, llista completa](https://cid.ninjal.ac.jp/kana/list/) (Institut Nacional de Llengua i Lingüística Japoneses). La secció segueix les seves 293 fitxes: hiragana equivalent, kanji d’origen (*jibo*), identificadors, correspondències Unicode/MJ i lectures alternatives. Les 28 fitxes sense codi Unicode utilitzen imatges d’aquesta font. Aquesta llista no és l’inventari complet de hentaigana d’Unicode; cada fitxa enllaça amb la seva entrada original a NINJAL.
 - **Tipus de lletra suplementari** per a kana poc habituals, basat en GNU Unifont (vegeu [`public/fonts/UNIFONT-LICENSE.txt`](public/fonts/UNIFONT-LICENSE.txt); els tipus de lletra compilats estan sota la SIL Open Font License 1.1).
 - **Tipografies** carregades des de Google Fonts: Cormorant Garamond, Manrope, Noto Serif JP i Noto Serif Hentaigana (SIL Open Font License).
 - Components d'interfície de [shadcn/ui](https://ui.shadcn.com) i [Radix UI](https://www.radix-ui.com).

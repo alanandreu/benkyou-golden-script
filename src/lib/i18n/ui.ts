@@ -1,6 +1,15 @@
 import type { TranslationTable } from "../i18n-core";
 
 const ui = {
+  "Hiragana equivalente": { "ca": "Hiragana equivalent", "en": "Equivalent hiragana", "ja": "対応する平仮名" },
+  "Kanji de origen · 字母": { "ca": "Kanji d’origen · 字母", "en": "Source kanji · 字母", "ja": "元の漢字・字母" },
+  "Sin código asignado": { "ca": "Sense codi assignat", "en": "No assigned code point", "ja": "符号位置なし" },
+  "También se usa para": { "ca": "També s’usa per a", "en": "Also used for", "ja": "別の読み" },
+  "293 variantes del catálogo NINJAL: 265 con Unicode y 28 sin código, representadas mediante imágenes de la fuente. Varias formas comparten lectura; este catálogo no comprende todos los hentaigana de Unicode.": {
+    "ca": "293 variants del catàleg NINJAL: 265 amb Unicode i 28 sense codi, representades amb imatges de la font. Diverses formes comparteixen lectura; aquest catàleg no inclou tots els hentaigana d’Unicode.",
+    "en": "293 variants from the NINJAL catalog: 265 with Unicode and 28 without a code point, shown using source images. Several forms share a reading; this catalog does not include every Unicode hentaigana.",
+    "ja": "NINJALの一覧表にある293字形。265字形にはUnicode符号位置があり、符号位置のない28字形は出典の画像で表示します。同じ読みを持つ字形が複数あり、Unicodeの変体仮名すべてを網羅する一覧ではありません。"
+  },
   "Blog": { "ca": "Blog", "en": "Blog", "ja": "ブログ" },
   "Foro": { "ca": "Fòrum", "en": "Forum", "ja": "フォーラム" },
   "Diccionario": {

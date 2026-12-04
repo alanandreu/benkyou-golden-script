@@ -189,6 +189,7 @@ Spanish is the source language, so it needs no entry. Any text without a transla
 - **Kanji stroke paths** adapted from [KanjiVG](https://kanjivg.tagaini.net/) (Ulrich Apel et al.), licensed [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - **Map geometry** derived from [dataofjapan/land](https://github.com/dataofjapan/land) (public domain), simplified.
 - **Character inventories and phonetic values**: [Unicode charts](https://www.unicode.org/charts/PDF/U3040.pdf) and the [SLJ FAQ man'yōgana table](https://www.sljfaq.org/afaq/manyougana-table.html).
+- **Hentaigana**: [NINJAL — 学術情報交換用変体仮名, complete list](https://cid.ninjal.ac.jp/kana/list/) (National Institute for Japanese Language and Linguistics). The section follows its 293 records: equivalent hiragana, source kanji (*jibo*), record IDs, Unicode/MJ mappings and alternate readings. The 28 records without a Unicode code point use images from this source. This list is not the complete Unicode hentaigana inventory; each study record links to its original NINJAL entry.
 - **Supplementary font** for rare kana, based on GNU Unifont (see [`public/fonts/UNIFONT-LICENSE.txt`](public/fonts/UNIFONT-LICENSE.txt); the compiled fonts are under the SIL Open Font License 1.1).
 - **Typefaces** loaded from Google Fonts: Cormorant Garamond, Manrope, Noto Serif JP and Noto Serif Hentaigana (SIL Open Font License).
 - UI components from [shadcn/ui](https://ui.shadcn.com) and [Radix UI](https://www.radix-ui.com).

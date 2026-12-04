@@ -189,6 +189,7 @@ roadmap.md           # 内部用のタスク記録(スペイン語)
 - **漢字の筆画**は [KanjiVG](https://kanjivg.tagaini.net/)(Ulrich Apel ほか)を元に調整したもので、ライセンスは [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) です。
 - **地図のジオメトリ**は [dataofjapan/land](https://github.com/dataofjapan/land)(パブリックドメイン)を元に簡略化したものです。
 - **文字の一覧と音価**:[Unicode のコードチャート](https://www.unicode.org/charts/PDF/U3040.pdf)と [SLJ FAQ の万葉仮名表](https://www.sljfaq.org/afaq/manyougana-table.html)。
+- **変体仮名**：[国立国語研究所（NINJAL）「学術情報交換用変体仮名」一覧表](https://cid.ninjal.ac.jp/kana/list/)。293件の対応する平仮名、字母、整理番号、Unicode符号位置、MJ文字図形名、別の読みを収録しています。Unicode符号位置のない28字形には出典の画像を使用しています。この一覧はUnicodeの変体仮名すべてを網羅するものではなく、各学習用の項目からNINJALの元の項目へリンクしています。
 - 珍しいかな用の**補助フォント**は GNU Unifont をもとにしています(詳細は [`public/fonts/UNIFONT-LICENSE.txt`](public/fonts/UNIFONT-LICENSE.txt) を参照。コンパイル済みフォントは SIL Open Font License 1.1 です)。
 - **書体**は Google Fonts から読み込んでいます:Cormorant Garamond、Manrope、Noto Serif JP、Noto Serif Hentaigana(SIL Open Font License)。
 - UI コンポーネントは [shadcn/ui](https://ui.shadcn.com) と [Radix UI](https://www.radix-ui.com) を使用しています。

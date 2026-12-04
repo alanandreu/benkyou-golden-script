@@ -63,13 +63,21 @@ function CharacterCatalog({ script }: { script: Script }) {
       <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
         <aside aria-label={t("Ficha de carácter")} className="sticky top-0 z-10 order-first border-b-2 border-gold bg-background py-3 lg:order-last lg:top-5 lg:border-b-0 lg:border-t-2 lg:py-6">
           <div className="grid grid-cols-[104px_minmax(0,1fr)] gap-4 sm:grid-cols-[128px_minmax(0,1fr)] lg:grid-cols-1">
-            <div className="grid aspect-square place-items-center border border-border bg-secondary/40 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:50%_50%] font-japanese text-5xl text-primary sm:text-6xl lg:aspect-square lg:text-8xl" lang="ja">{character.glyph}</div>
+            <div className="grid aspect-square place-items-center border border-border bg-secondary/40 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:50%_50%] font-japanese text-5xl text-primary sm:text-6xl lg:aspect-square lg:text-8xl" lang="ja">{character.image ? <img src={character.image} alt={`Hentaigana ${character.id ?? ""}`} className="h-4/5 w-4/5 object-contain mix-blend-multiply" /> : character.glyph}</div>
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase text-gold-ink">{historical ? t("Ficha histórica") : t("Ficha de carácter")} / {script}</p>
               <h2 className="mt-1 break-words font-display text-3xl text-primary lg:mt-4 lg:text-4xl">{character.reading.replaceAll("-", " ")}</h2>
               <p className="mt-1 text-xs text-muted-foreground lg:mt-2">{t(selectedGroup.title)}</p>
+              {character.id && <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-xs leading-5">
+                <dt className="text-muted-foreground">{t("Hiragana equivalente")}</dt><dd lang="ja" className="font-japanese text-primary">{character.hiragana}</dd>
+                <dt className="text-muted-foreground">{t("Kanji de origen · 字母")}</dt><dd lang="ja" className="font-japanese text-primary">{character.jibo}</dd>
+                <dt className="text-muted-foreground">Unicode</dt><dd>{character.unicode ?? t("Sin código asignado")}</dd>
+                {character.mj && <><dt className="text-muted-foreground">MJ</dt><dd>{character.mj}</dd></>}
+                <dt className="text-muted-foreground">NINJAL</dt><dd><a href={`https://cid.ninjal.ac.jp/kana/detail/${character.id}/`} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-4">{character.id}</a></dd>
+                {character.alternateKana && <><dt className="text-muted-foreground">{t("También se usa para")}</dt><dd lang="ja" className="font-japanese text-primary">{character.alternateKana}</dd></>}
+              </dl>}
               {character.strokes !== undefined && <p className="mt-2 text-xs text-muted-foreground">{character.strokes} {character.strokes === 1 ? t("trazo") : t("trazos")}</p>}
-              <p className="mt-3 hidden text-sm leading-6 text-muted-foreground lg:block">{t(character.note ?? (script === "Kanji" ? "Significado orientativo; cada kanji puede tener varias lecturas según la palabra." : character.glyph === "を" || character.glyph === "ヲ" ? "Romanizado wo; en japonés moderno se pronuncia normalmente o. を se conserva como partícula." : "Lectura de referencia del silabario japonés."))}</p>
+              <p className="mt-3 hidden text-sm leading-6 text-muted-foreground lg:block">{t(character.note ?? (script === "Hentaigana" ? "Variante cursiva histórica (hentaigana). Su lectura identifica el sonido, no el significado del kanji de origen." : script === "Kanji" ? "Significado orientativo; cada kanji puede tener varias lecturas según la palabra." : character.glyph === "を" || character.glyph === "ヲ" ? "Romanizado wo; en japonés moderno se pronuncia normalmente o. を se conserva como partícula." : "Lectura de referencia del silabario japonés."))}</p>
             </div>
           </div>
           {character.note && <p className="mt-2 line-clamp-3 text-xs leading-5 text-muted-foreground lg:hidden">{t(character.note)}</p>}
@@ -93,10 +101,10 @@ function CharacterCatalog({ script }: { script: Script }) {
               <h3 id={`group-${group.id}`} className="min-w-0 text-sm font-semibold text-primary">{t(group.title)}</h3><span className="shrink-0 text-xs text-gold-ink">{group.characters.length}</span>
             </div>
             {group.description && <p className="mb-4 max-w-2xl text-sm leading-6 text-muted-foreground">{t(group.description)}</p>}
-            <KanaTable rows={tableRows(script, group)} direction={direction} selected={character.glyph} onSelect={setSelected} />
+            <KanaTable rows={tableRows(script, group)} direction={direction} selected={character.id ?? character.glyph} onSelect={setSelected} />
           </section>)}
           {script !== "Kanji" && <div className="border-t border-border pt-5 text-sm leading-6 text-muted-foreground">
-            <p>{t(script === "Man’yōgana" ? "Fuente de los valores fonéticos:" : "Inventario histórico y formas suplementarias:")} <a className="text-primary underline underline-offset-4" href={script === "Man’yōgana" ? "https://www.sljfaq.org/afaq/manyougana-table.html" : script === "Hentaigana" ? "https://www.unicode.org/charts/PDF/U1B000.pdf" : "https://www.unicode.org/charts/PDF/U3040.pdf"} target="_blank" rel="noreferrer">{script === "Man’yōgana" ? t("sci.lang.japan · Tabla de man’yōgana") : script === "Hentaigana" ? "Unicode · Kana Supplement" : "Unicode · Hiragana / Katakana"}</a>.</p>
+            <p>{t(script === "Man’yōgana" ? "Fuente de los valores fonéticos:" : "Inventario histórico y formas suplementarias:")} <a className="text-primary underline underline-offset-4" href={script === "Man’yōgana" ? "https://www.sljfaq.org/afaq/manyougana-table.html" : script === "Hentaigana" ? "https://cid.ninjal.ac.jp/kana/list/" : "https://www.unicode.org/charts/PDF/U3040.pdf"} target="_blank" rel="noreferrer">{script === "Man’yōgana" ? t("sci.lang.japan · Tabla de man’yōgana") : script === "Hentaigana" ? "NINJAL · 学術情報交換用変体仮名" : "Unicode · Hiragana / Katakana"}</a>.</p>
             {(script === "Hiragana" || script === "Katakana") && <p>{t("Se distinguen signos, formas pequeñas y combinaciones de los kana básicos. Los préstamos admiten más combinaciones; no todas tienen el mismo uso o antigüedad.")}</p>}
           </div>}
         </div>
@@ -113,9 +121,9 @@ function KanaTable({ rows, direction, selected, onSelect }: { rows: (Character |
   const cols = grid[0]?.length ?? 1;
   return <div className="overflow-x-auto pb-1" dir={direction === "east" ? "rtl" : "ltr"}>
     <div className="grid gap-1 sm:gap-1.5" style={{ gridTemplateColumns: `repeat(${cols}, minmax(${cols > 7 ? "40px" : "0"}, 1fr))`, maxWidth: cols <= 5 ? "36rem" : undefined }}>
-      {grid.flat().map((item, i) => item ? <Button key={item.glyph} variant="ghost" onClick={() => onSelect(item.glyph)} aria-label={`${item.glyph}, ${item.reading}`} aria-pressed={selected === item.glyph} className={`h-[64px] min-w-0 w-full flex-col gap-0.5 rounded-sm border px-0.5 py-1.5 sm:h-[80px] ${selected === item.glyph ? "border-gold bg-gold-pale text-primary" : "border-border bg-card text-foreground hover:border-gold hover:bg-secondary"}`}>
-        <span className={`font-japanese ${Array.from(item.glyph).length > 1 ? "text-lg sm:text-2xl" : "text-xl sm:text-3xl"}`} lang="ja">{item.glyph}</span>
-        <span className="w-full truncate text-[11px] leading-4 text-muted-foreground sm:text-xs">{item.reading.replaceAll("-", " ")}</span>
+      {grid.flat().map((item, i) => item ? <Button key={item.id ?? item.glyph} variant="ghost" onClick={() => onSelect(item.id ?? item.glyph)} aria-label={`${item.glyph || item.hiragana}, ${item.reading}${item.id ? `, ${item.jibo}, NINJAL ${item.id}` : ""}`} aria-pressed={selected === (item.id ?? item.glyph)} className={`h-[64px] min-w-0 w-full flex-col gap-0.5 rounded-sm border px-0.5 py-1.5 sm:h-[80px] ${selected === (item.id ?? item.glyph) ? "border-gold bg-gold-pale text-primary" : "border-border bg-card text-foreground hover:border-gold hover:bg-secondary"}`}>
+        {item.image ? <img src={item.image} alt="" loading="lazy" className="h-7 w-7 object-contain mix-blend-multiply sm:h-9 sm:w-9" /> : <span className={`font-japanese ${Array.from(item.glyph).length > 1 ? "text-lg sm:text-2xl" : "text-xl sm:text-3xl"}`} lang="ja">{item.glyph}</span>}
+        <span className="w-full truncate text-[11px] leading-4 text-muted-foreground sm:text-xs">{item.hiragana ? `${item.hiragana} · ` : ""}{item.reading.replaceAll("-", " ")}</span>
       </Button> : <div key={`gap-${i}`} aria-hidden className="h-[64px] rounded-sm border border-dashed border-border/50 sm:h-[80px]" />)}
     </div>
   </div>;

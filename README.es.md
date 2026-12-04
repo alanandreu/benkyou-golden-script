@@ -189,6 +189,7 @@ El castellano es el idioma de origen, así que no necesita entrada. Cualquier te
 - **Trazos de los kanji** adaptados de [KanjiVG](https://kanjivg.tagaini.net/) (Ulrich Apel y colaboradores), con licencia [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - **Geometría del mapa** derivada de [dataofjapan/land](https://github.com/dataofjapan/land) (dominio público), simplificada.
 - **Inventarios de caracteres y valores fonéticos**: [tablas de Unicode](https://www.unicode.org/charts/PDF/U3040.pdf) y la [tabla de man'yōgana de SLJ FAQ](https://www.sljfaq.org/afaq/manyougana-table.html).
+- **Hentaigana**: [NINJAL — 学術情報交換用変体仮名, lista completa](https://cid.ninjal.ac.jp/kana/list/) (Instituto Nacional de Lengua y Lingüística Japonesas). La sección sigue sus 293 fichas: hiragana equivalente, kanji de origen (*jibo*), identificadores, correspondencias Unicode/MJ y lecturas alternativas. Las 28 fichas sin código Unicode utilizan imágenes de esta fuente. Esta lista no es el inventario completo de hentaigana de Unicode; cada ficha enlaza con su entrada original en NINJAL.
 - **Fuente suplementaria** para kana poco comunes, basada en GNU Unifont (véase [`public/fonts/UNIFONT-LICENSE.txt`](public/fonts/UNIFONT-LICENSE.txt); las fuentes compiladas están bajo la SIL Open Font License 1.1).
 - **Tipografías** cargadas desde Google Fonts: Cormorant Garamond, Manrope, Noto Serif JP y Noto Serif Hentaigana (SIL Open Font License).
 - Componentes de interfaz de [shadcn/ui](https://ui.shadcn.com) y [Radix UI](https://www.radix-ui.com).

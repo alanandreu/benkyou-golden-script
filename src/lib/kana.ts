@@ -1,6 +1,6 @@
 import { hentaigana } from "./hentaigana";
 
-export type Character = { glyph: string; reading: string; note?: string; strokes?: number };
+export type Character = { glyph: string; reading: string; note?: string; strokes?: number; id?: string; image?: string; hiragana?: string; jibo?: string; unicode?: string; mj?: string; alternateKana?: string };
 export type CharacterGroup = { id: string; title: string; description?: string; characters: Character[] };
 export type Script = "Hiragana" | "Katakana" | "Hentaigana" | "Kanji" | "Man’yōgana";
 
@@ -44,7 +44,7 @@ export const characterGroups: Record<Script, CharacterGroup[]> = {
     { id: "special", title: "Formas y signos especiales", characters: parse("𛅕:ko 𛅤:wi 𛅥:we 𛅦:wo 𛅧:n ヽ:repetición ヾ:repetición-sonora ヿ:koto ー:vocal-larga ゠:doble-guion ・:separador ゛:dakuten ゜:handakuten", "Forma pequeña especial, ligadura o signo ortográfico; no es un kana básico independiente.") },
   ],
   Hentaigana: [
-    { id: "hentaigana", title: "Hentaigana · variantes históricas", description: "285 variantes cursivas codificadas en Unicode. No son 285 sonidos distintos; varias formas representan la misma lectura.", characters: hentaigana },
+    { id: "hentaigana", title: "Hentaigana · variantes históricas", description: "293 variantes del catálogo NINJAL: 265 con Unicode y 28 sin código, representadas mediante imágenes de la fuente. Varias formas comparten lectura; este catálogo no comprende todos los hentaigana de Unicode.", characters: hentaigana },
   ],
   Kanji: [{ id: "basic", title: "Primeros kanji", characters: [
     { glyph: "日", reading: "sol · día", strokes: 4 }, { glyph: "本", reading: "origen · libro", strokes: 5 }, { glyph: "人", reading: "persona", strokes: 2 }, { glyph: "山", reading: "montaña", strokes: 3 }, { glyph: "川", reading: "río", strokes: 3 }, { glyph: "木", reading: "árbol", strokes: 4 }, { glyph: "水", reading: "agua", strokes: 4 }, { glyph: "火", reading: "fuego", strokes: 4 }, { glyph: "月", reading: "luna · mes", strokes: 4 }, { glyph: "花", reading: "flor", strokes: 7 },
@@ -54,7 +54,7 @@ export const characterGroups: Record<Script, CharacterGroup[]> = {
 
 export function findCharacter(script: Script, glyph?: string) {
   for (const group of characterGroups[script]) {
-    const character = group.characters.find((item) => item.glyph === glyph);
+    const character = group.characters.find((item) => (item.id ?? item.glyph) === glyph || (item.glyph !== "" && item.glyph === glyph));
     if (character) return { character, group };
   }
   const group = characterGroups[script][0];
@@ -75,14 +75,14 @@ export function tableRows(script: Script, group: CharacterGroup): (Character | n
     const byGlyph = new Map(group.characters.map((c) => [c.glyph, c]));
     return layout.split(" ").map((row) => Array.from(row).map((g) => {
       if (g === "_") return null;
-      const glyph = script === "Katakana" ? katakana([{ glyph: g, reading: "" }])[0]!.glyph : g;
+      const glyph = script === "Katakana" ? katakana([{ glyph: g, reading: "" }])[0]?.glyph ?? g : g;
       return byGlyph.get(glyph) ?? null;
     }));
   }
   if (group.id === "contracted") return chunk(group.characters, 3);
   if (group.id === "hentaigana") {
     const rows: Character[][] = [];
-    for (const c of group.characters) { const last = rows.at(-1); if (last && last[0]!.reading === c.reading) last.push(c); else rows.push([c]); }
+    for (const c of group.characters) { const last = rows.at(-1); if (last?.[0]?.reading === c.reading) last.push(c); else rows.push([c]); }
     return rows;
   }
   return chunk(group.characters, 5);

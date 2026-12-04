@@ -19,3 +19,4 @@
 - Keep the store on its own route with a coming-soon state until a catalog is requested; navigation must never imply purchases are available.
 - Keep interface translations in browser-safe catalogs keyed by Spanish source text, using the shared language provider; preserve explicitly labeled dictionary translations and Japanese study examples as learning content.
 - Keep category links in one shared catalog for desktop, mobile and footer; desktop uses a separate row below brand/account controls so growing navigation does not crowd them.
+- Preserve NINJAL record IDs, documented hiragana, source kanji, and Unicode/MJ mappings in the hentaigana catalog; source IDs and image assets keep unencoded variants distinct and selectable without inventing glyphs.
