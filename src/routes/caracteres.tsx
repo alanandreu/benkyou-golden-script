@@ -6,6 +6,10 @@ import { characterGroups, findCharacter, tableRows, type Character, type Script 
 import { useT } from "@/lib/i18n";
 
 const scripts: Script[] = ["Hiragana", "Katakana", "Hentaigana", "Kanji", "Man’yōgana"];
+const scriptGroups: { id: string; mark: string; label: string; note: string; scripts: Script[] }[] = [
+  { id: "modern", mark: "今", label: "Escrituras vivas", note: "De uso cotidiano en el japonés actual.", scripts: ["Hiragana", "Katakana", "Kanji"] },
+  { id: "historical", mark: "古", label: "Escrituras históricas", note: "Formas antiguas y obsoletas: se muestran para profundizar y promover su conocimiento.", scripts: ["Hentaigana", "Man’yōgana"] },
+];
 export const Route = createFileRoute("/caracteres")({
   validateSearch: (search: Record<string, unknown>): { script?: Script } => ({
     script: scripts.includes(search["script"] as Script) ? search["script"] as Script : "Hiragana",
@@ -40,10 +44,20 @@ function CharacterCatalog({ script }: { script: Script }) {
   return <main className="min-h-[75vh] bg-background">
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:px-10 md:py-14">
       <PageHeading area="Escritura" title="Kanji & Kana" japanese="文字" />
-      <nav className="grid grid-cols-3 gap-2 border-b border-border pb-5 sm:flex" aria-label={t("Sistemas de escritura")}>
-        {scripts.map((name) => <Button key={name} asChild variant="choice" className="min-w-0 sm:min-w-28">
-          <Link to="/caracteres" search={{ script: name }} aria-current={script === name ? "page" : undefined}>{name}</Link>
-        </Button>)}
+      <nav className="panel-tint grid gap-5 p-4 md:grid-cols-2 md:gap-8 md:p-6" aria-label={t("Sistemas de escritura")}>
+        {scriptGroups.map((group) => <section key={group.id} aria-labelledby={`script-group-${group.id}`} className={group.id === "historical" ? "md:border-l md:border-dashed md:border-gold md:pl-8" : undefined}>
+          <h2 id={`script-group-${group.id}`} className="section-heading mb-2">
+            <span className={`script-mark${group.id === "historical" ? " script-mark-antique" : ""}`} aria-hidden lang="ja">{group.mark}</span>
+            <span className="min-w-0">{t(group.label)}</span>
+            <span className="section-rule" />
+          </h2>
+          <p className="mb-3 text-xs leading-5 text-muted-foreground">{t(group.note)}</p>
+          <div className="flex flex-wrap gap-2">
+            {group.scripts.map((name) => <Button key={name} asChild variant="choice" className="min-w-0 sm:min-w-28">
+              <Link to="/caracteres" search={{ script: name }} aria-current={script === name ? "page" : undefined}>{name}</Link>
+            </Button>)}
+          </div>
+        </section>)}
       </nav>
 
       <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">

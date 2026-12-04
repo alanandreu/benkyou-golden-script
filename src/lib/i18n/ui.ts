@@ -413,6 +413,26 @@ const ui = {
     "en": "Writing systems",
     "ja": "文字の種類"
   },
+  "Escrituras vivas": {
+    "ca": "Escriptures vives",
+    "en": "Living scripts",
+    "ja": "現代の書き方"
+  },
+  "De uso cotidiano en el japonés actual.": {
+    "ca": "D’ús quotidià en el japonès actual.",
+    "en": "In everyday use in modern Japanese.",
+    "ja": "現代の日本語で日常的に使われています。"
+  },
+  "Escrituras históricas": {
+    "ca": "Escriptures històriques",
+    "en": "Historical scripts",
+    "ja": "歴史的な書き方"
+  },
+  "Formas antiguas y obsoletas: se muestran para profundizar y promover su conocimiento.": {
+    "ca": "Formes antigues i obsoletes: es mostren per aprofundir-hi i promoure-ne el coneixement.",
+    "en": "Ancient and obsolete forms: shown to go deeper and to promote their knowledge.",
+    "ja": "古く使われなくなった形。深く学び、その知識を広めるために示しています。"
+  },
   "Hiragana": {
     "ca": "Hiragana",
     "en": "Hiragana",
