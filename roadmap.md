@@ -19,3 +19,6 @@
 - [x] Actualizar Hentaigana con el catálogo NINJAL, sus fichas y variantes sin Unicode; verificar selección y lectura en móvil y ordenador.
 - [x] Añadir la referencia de NINJAL al apartado de fuentes del README y sus traducciones.
 - [x] Ajustar el offset de la ficha de carácter bajo la barra fija y verificarlo en ordenador y móvil antes de publicar.
+- [ ] Añadir Música, Animación / Películas / J-Drama, Videojuegos y Libros / Literatura con cuatro propuestas por apartado.
+- [ ] Traducir el contenido de entretenimiento y añadir imágenes editoriales.
+- [ ] Verificar navegación, enlaces y lectura en ordenador y móvil.
