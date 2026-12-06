@@ -61,7 +61,7 @@ function CharacterCatalog({ script }: { script: Script }) {
       </nav>
 
       <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
-        <aside aria-label={t("Ficha de carácter")} className="sticky top-0 z-10 order-first border-b-2 border-gold bg-background py-3 lg:order-last lg:top-5 lg:border-b-0 lg:border-t-2 lg:py-6">
+        <aside aria-label={t("Ficha de carácter")} className="sticky top-[var(--site-header-height,80px)] z-10 order-first border-b-2 border-gold bg-background py-3 lg:order-last lg:top-[calc(var(--site-header-height,80px)+1.25rem)] lg:border-b-0 lg:border-t-2 lg:py-6">
           <div className="grid grid-cols-[104px_minmax(0,1fr)] gap-4 sm:grid-cols-[128px_minmax(0,1fr)] lg:grid-cols-1">
             <div className="grid aspect-square place-items-center border border-border bg-secondary/40 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:50%_50%] font-japanese text-5xl text-primary sm:text-6xl lg:aspect-square lg:text-8xl" lang="ja">{character.image ? <img src={character.image} alt={`Hentaigana ${character.id ?? ""}`} className="h-4/5 w-4/5 object-contain mix-blend-multiply" /> : character.glyph}</div>
             <div className="min-w-0">

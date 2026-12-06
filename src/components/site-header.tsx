@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Check, Languages, BookOpen, Clapperboard, Grid2X2, Map, Menu, MessageSquare, Newspaper, Puzzle, Search, ShoppingBag, UserRound, Wrench, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -60,8 +60,23 @@ const informationLinks = [
 export function SiteHeader() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const updateHeight = () => {
+      document.documentElement.style.setProperty("--site-header-height", `${header.getBoundingClientRect().height}px`);
+    };
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty("--site-header-height");
+    };
+  }, []);
   return (
-    <header className="sticky top-0 z-20 border-b border-border bg-background">
+    <header ref={headerRef} className="sticky top-0 z-20 border-b border-border bg-background">
       <div className="mx-auto grid h-20 max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 sm:flex sm:justify-between sm:gap-4 sm:px-5 md:px-10 xl:gap-6">
         <Link to="/" className="flex min-w-0 items-center gap-2 sm:shrink-0 sm:gap-3" onClick={() => setOpen(false)} aria-label={t("BENKYOU, ir al diccionario")}>
           <span className="brand-seal shrink-0" aria-hidden="true">勉</span>

@@ -20,3 +20,4 @@
 - Keep interface translations in browser-safe catalogs keyed by Spanish source text, using the shared language provider; preserve explicitly labeled dictionary translations and Japanese study examples as learning content.
 - Keep category links in one shared catalog for desktop, mobile and footer; desktop uses a separate row below brand/account controls so growing navigation does not crowd them.
 - Preserve NINJAL record IDs, documented hiragana, source kanji, and Unicode/MJ mappings in the hentaigana catalog; source IDs and image assets keep unencoded variants distinct and selectable without inventing glyphs.
+- Measure the shared sticky header with ResizeObserver and expose its height through --site-header-height for sticky content offsets; navigation wrapping, language changes and mobile menus must not obscure study panels.
