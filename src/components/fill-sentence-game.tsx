@@ -60,7 +60,7 @@ export function FillSentenceGame() {
 
   return <section className="study-section" aria-labelledby="fill-game-title">
     <div className="grid items-start gap-6 lg:grid-cols-[280px_1fr]">
-      <div>
+      <div className="border-t-2 border-gold pt-4">
         <p className="eyebrow">{t("03 / Lectura")}</p>
         <h2 id="fill-game-title" className="mt-3 font-display text-4xl text-primary">{t("Completa la frase")}</h2>
         <p className="mt-3 text-sm leading-7 text-muted-foreground">{t("Elige la palabra que falta. Atención a los homófonos y kanji parecidos.")}</p>

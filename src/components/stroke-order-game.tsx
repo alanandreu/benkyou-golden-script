@@ -83,7 +83,7 @@ export function StrokeOrderGame() {
 
   return <section className="study-section" aria-labelledby="stroke-game-title">
     <div className="grid items-start gap-6 lg:grid-cols-[280px_1fr]">
-      <div>
+      <div className="border-t-2 border-gold pt-4">
         <p className="eyebrow">{t("02 / Escritura")}</p>
         <h2 id="stroke-game-title" className="mt-3 font-display text-4xl text-primary">{t("Orden de trazos")}</h2>
         <p className="mt-3 text-sm leading-7 text-muted-foreground">{t("Elige las cartas en el orden en que se escribe el kanji.")}</p>
