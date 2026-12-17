@@ -58,7 +58,7 @@ function EntertainmentPage() {
               <div className="overflow-hidden rounded-md border border-border bg-card shadow-[var(--shadow-plate)]">
                 <img src={details.image} alt={t(details.alt)} width="1200" height="800" loading="lazy" className="aspect-[3/2] h-full w-full object-cover" />
               </div>
-              <span className="absolute -bottom-3 -right-2 grid size-12 place-items-center border border-gold bg-background font-japanese text-xl text-primary shadow-sm sm:size-14" aria-hidden="true">{category.japanese.slice(0, 1)}</span>
+              <span className="absolute -bottom-3 -right-2 grid size-12 place-items-center border border-gold bg-background font-japanese text-xl text-primary shadow-sm sm:size-14" aria-hidden="true">{category.id === "pantalla" ? "映" : category.id === "videojuegos" ? "遊" : category.id === "libros" ? "読" : category.japanese.slice(0, 1)}</span>
             </div>
             <div className={categoryIndex % 2 === 1 ? "lg:order-1" : ""}>
               <div className="flex items-center gap-3 text-gold-ink"><span className="h-px w-8 bg-gold" /><span className="eyebrow">0{categoryIndex + 1} / 04</span><span className="[&_svg]:size-5">{details.icon}</span></div>
